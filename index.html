@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Yapay Zeka Üretkenlik Sertifika Eğitim Programı | Alanya Üniversitesi SEM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #1a8a7d;
+  --teal-dark: #14706a;
+  --teal-darker: #0f5c56;
+  --teal-deep: #0d4e48;
+  --teal-hero: linear-gradient(135deg, #1a8a7d 0%, #14706a 40%, #0f5c56 100%);
+  --gold: #e8a838;
+  --gold-hover: #d49530;
+  --white: #ffffff;
+  --off-white: #f7f8fa;
+  --light-gray: #eef0f3;
+  --text-dark: #1a2b3c;
+  --text-body: #4a5568;
+  --text-muted: #718096;
+  --border: #e2e8f0;
+  --card-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --card-shadow-h: 0 8px 30px rgba(0,0,0,0.10);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-dark);
+  background: var(--white);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+
+/* ══════ TOP BAR ══════ */
+.topbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.topbar-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo {
+  display: flex; align-items: center; gap: 12px;
+  background: #1b5e5a;
+  padding: 8px 18px 8px 10px;
+  border-radius: 6px;
+}
+.logo-squares {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+  width: 36px; height: 36px;
+}
+.logo-squares span {
+  border-radius: 2px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; font-weight: 800; color: #fff;
+  line-height: 1;
+}
+.logo-squares span:nth-child(1) { background: #3a8ec4; }
+.logo-squares span:nth-child(2) { background: #e8a838; }
+.logo-squares span:nth-child(3) { background: #f0c830; }
+.logo-squares span:nth-child(4) { background: #1a6a5c; }
+.logo-text {
+  font-size: 0.95rem; font-weight: 700; letter-spacing: 0.02em;
+  color: #ffffff; line-height: 1.2;
+}
+.logo-text span { display: block; }
+
+.topnav { display: flex; gap: 2rem; align-items: center; }
+.topnav a {
+  font-size: 0.78rem; font-weight: 600; color: var(--text-dark);
+  text-transform: uppercase; letter-spacing: 0.8px;
+  transition: color 0.3s;
+}
+.topnav a:hover { color: var(--teal); }
+
+/* Breadcrumb */
+.breadcrumb {
+  background: var(--off-white);
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--text-muted);
+}
+.breadcrumb-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+}
+.breadcrumb a { color: var(--text-muted); transition: color 0.2s; }
+.breadcrumb a:hover { color: var(--teal); }
+.breadcrumb .sep { margin: 0 6px; opacity: 0.5; }
+
+/* ══════ HERO ══════ */
+.hero {
+  background: var(--teal-hero);
+  padding: 4rem 0 3.5rem;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute; right: -5%; top: -20%;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+}
+.hero-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+  position: relative; z-index: 1;
+}
+.hero-badge {
+  display: inline-block;
+  padding: 6px 18px;
+  border: 1.5px solid rgba(255,255,255,0.35);
+  border-radius: 4px;
+  font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  margin-bottom: 1.8rem;
+  color: rgba(255,255,255,0.9);
+}
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 800; line-height: 1.15;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+.hero h1 .gold { color: var(--gold); font-style: italic; }
+.hero .subtitle {
+  font-size: 0.95rem; font-weight: 300;
+  max-width: 600px; line-height: 1.7;
+  opacity: 0.85; margin-bottom: 1rem;
+}
+.hero .responsible {
+  font-size: 0.88rem; margin-bottom: 1.8rem;
+}
+.hero .responsible strong { font-weight: 700; }
+
+.hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-gold {
+  padding: 12px 28px; border-radius: 6px;
+  background: var(--gold); color: var(--white);
+  font-weight: 700; font-size: 0.88rem;
+  border: none; cursor: pointer;
+  transition: all 0.3s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-gold:hover { background: var(--gold-hover); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(232,168,56,0.3); }
+.btn-outline {
+  padding: 12px 28px; border-radius: 6px;
+  background: transparent; color: var(--white);
+  font-weight: 600; font-size: 0.88rem;
+  border: 1.5px solid rgba(255,255,255,0.4);
+  cursor: pointer; transition: all 0.3s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-outline:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.6); }
+
+/* ══════ STATS BAR ══════ */
+.stats-bar {
+  background: var(--teal-dark);
+  padding: 2rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.stats-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1rem; text-align: center; color: var(--white);
+}
+.stat-item .val {
+  font-size: 2.5rem; font-weight: 800; font-style: italic;
+  color: var(--gold); line-height: 1.1;
+}
+.stat-item .lbl {
+  font-size: 0.72rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  opacity: 0.7; margin-top: 4px;
+}
+
+/* ══════ FEATURES ROW ══════ */
+.features-row {
+  background: var(--off-white);
+  padding: 3rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.features-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 2rem; text-align: center;
+}
+.feat-item {
+  display: flex; flex-direction: column; align-items: center;
+}
+.feat-icon {
+  width: 64px; height: 64px; border-radius: 50%;
+  border: 2px solid var(--teal);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 0.8rem;
+  font-size: 1.4rem; color: var(--teal);
+}
+.feat-item .label {
+  font-size: 0.82rem; font-weight: 600;
+  color: var(--text-dark); line-height: 1.4;
+}
+
+/* ══════ SECTION COMMON ══════ */
+.section { padding: 4rem 0; }
+.section-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+.section-header {
+  text-align: center; margin-bottom: 3rem;
+}
+.section-header .badge {
+  display: inline-block;
+  padding: 5px 16px; border-radius: 4px;
+  background: rgba(26,138,125,0.08);
+  border: 1px solid rgba(26,138,125,0.15);
+  font-size: 0.7rem; font-weight: 600;
+  color: var(--teal); text-transform: uppercase;
+  letter-spacing: 1.5px; margin-bottom: 0.8rem;
+}
+.section-header h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800; letter-spacing: -0.02em;
+  color: var(--text-dark); margin-bottom: 0.5rem;
+}
+.section-header p {
+  font-size: 0.92rem; color: var(--text-muted);
+  max-width: 550px; margin: 0 auto;
+}
+
+/* ══════ PROGRAM OVERVIEW ══════ */
+.program-overview {
+  background: var(--white);
+}
+.timeline-header {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid;
+}
+.timeline-header.lv1 { border-color: var(--teal); }
+.timeline-header.lv2 { border-color: var(--gold); }
+.timeline-header.lv3 { border-color: #e05555; }
+
+.timeline-header .num {
+  width: 48px; height: 48px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; font-weight: 800; color: var(--white);
+  flex-shrink: 0;
+}
+.lv1 .num { background: var(--teal); }
+.lv2 .num { background: var(--gold); }
+.lv3 .num { background: #e05555; }
+
+.timeline-header h3 {
+  font-size: 1.3rem; font-weight: 700;
+  color: var(--text-dark);
+}
+.timeline-header .range {
+  font-size: 0.82rem; color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.week-grid {
+  display: flex; flex-direction: column; gap: 0.6rem;
+  margin-bottom: 3rem;
+}
+.week-row {
+  display: grid; grid-template-columns: 100px 1fr;
+  gap: 1rem; align-items: start;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.1rem 1.4rem;
+  transition: all 0.3s;
+}
+.week-row:hover {
+  border-color: var(--teal);
+  box-shadow: var(--card-shadow);
+  transform: translateX(4px);
+}
+.week-row .wk {
+  font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  padding-top: 2px;
+}
+.lv1 .week-row .wk { color: var(--teal); }
+.lv2 .week-row .wk { color: var(--gold-hover); }
+.lv3 .week-row .wk { color: #e05555; }
+
+.week-row h4 {
+  font-size: 0.9rem; font-weight: 600;
+  color: var(--text-dark); margin-bottom: 3px;
+}
+.week-row p {
+  font-size: 0.8rem; color: var(--text-muted); line-height: 1.55;
+}
+.week-tags {
+  display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px;
+}
+.week-tags span {
+  font-size: 0.65rem; font-weight: 600;
+  padding: 2px 8px; border-radius: 4px;
+  background: var(--off-white);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+/* ══════ MODULES ══════ */
+.modules-section { background: var(--off-white); }
+.mod-level { margin-bottom: 3rem; }
+.mod-level-head {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 1.2rem;
+}
+.mod-level-head .dot {
+  width: 12px; height: 12px; border-radius: 50%;
+}
+.mod-level-head h3 {
+  font-size: 1.15rem; font-weight: 700;
+}
+
+.mod-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1rem;
+}
+.mod-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.mod-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+}
+.mod-card:hover {
+  border-color: transparent;
+  box-shadow: var(--card-shadow-h);
+  transform: translateY(-3px);
+}
+
+.mod-card.c-teal::before { background: var(--teal); }
+.mod-card.c-gold::before { background: var(--gold); }
+.mod-card.c-rose::before { background: #e05555; }
+
+.mod-card .mod-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 0.8rem;
+}
+.mod-card .mod-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0;
+}
+.c-teal .mod-icon { background: rgba(26,138,125,0.08); color: var(--teal); }
+.c-gold .mod-icon { background: rgba(232,168,56,0.1); color: var(--gold-hover); }
+.c-rose .mod-icon { background: rgba(224,85,85,0.08); color: #e05555; }
+
+.mod-card .mod-num {
+  font-size: 0.62rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px;
+  color: var(--text-muted);
+}
+.mod-card .mod-title {
+  font-size: 0.92rem; font-weight: 700;
+  color: var(--text-dark); line-height: 1.3;
+}
+.mod-card .mod-tags {
+  display: flex; flex-wrap: wrap; gap: 4px; margin-top: 0.6rem;
+}
+.mod-card .mod-tags span {
+  padding: 3px 9px; border-radius: 5px;
+  font-size: 0.68rem; font-weight: 500;
+  background: var(--off-white);
+  border: 1px solid var(--border);
+  color: var(--text-body);
+}
+
+/* ══════ TOOLS ══════ */
+.tools-section { background: var(--white); }
+.tools-grid {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  justify-content: center;
+}
+.tool-pill {
+  padding: 8px 18px; border-radius: 100px;
+  background: var(--off-white);
+  border: 1px solid var(--border);
+  font-size: 0.8rem; font-weight: 500;
+  color: var(--text-body);
+  display: flex; align-items: center; gap: 8px;
+  transition: all 0.3s;
+}
+.tool-pill:hover {
+  border-color: var(--teal);
+  background: rgba(26,138,125,0.04);
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow);
+}
+.tool-pill .d { width: 7px; height: 7px; border-radius: 50%; }
+
+/* ══════ BENEFITS ══════ */
+.benefits-section { background: var(--off-white); }
+.benefits-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+.benefit-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.8rem;
+  text-align: center;
+  transition: all 0.3s;
+}
+.benefit-card:hover {
+  box-shadow: var(--card-shadow-h);
+  transform: translateY(-3px);
+  border-color: transparent;
+}
+.benefit-card .ic {
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 2px solid var(--teal);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1rem;
+  font-size: 1.2rem; color: var(--teal);
+}
+.benefit-card h4 {
+  font-size: 0.92rem; font-weight: 700;
+  margin-bottom: 0.4rem; color: var(--text-dark);
+}
+.benefit-card p {
+  font-size: 0.8rem; color: var(--text-muted); line-height: 1.6;
+}
+
+/* ══════ INSTRUCTOR ══════ */
+.instructor-section { background: var(--white); }
+.instructor-card {
+  display: flex; align-items: center; gap: 2.5rem;
+  background: var(--off-white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2.5rem;
+  max-width: 800px; margin: 0 auto;
+}
+.instructor-card .avatar {
+  width: 100px; height: 100px; border-radius: 50%;
+  background: var(--teal);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; font-weight: 800; color: var(--white);
+  flex-shrink: 0;
+}
+.instructor-card h3 { font-size: 1.15rem; font-weight: 700; }
+.instructor-card .role {
+  font-size: 0.82rem; color: var(--teal); font-weight: 600; margin-top: 2px;
+}
+.instructor-card p {
+  font-size: 0.85rem; color: var(--text-muted);
+  margin-top: 0.6rem; line-height: 1.7;
+}
+.instructor-card .tags {
+  display: flex; flex-wrap: wrap; gap: 5px; margin-top: 0.8rem;
+}
+.instructor-card .tags span {
+  padding: 3px 10px; border-radius: 5px;
+  font-size: 0.65rem; font-weight: 600;
+  background: rgba(26,138,125,0.08);
+  color: var(--teal); border: 1px solid rgba(26,138,125,0.15);
+}
+
+/* ══════ CTA ══════ */
+.cta-section {
+  background: var(--teal-hero);
+  padding: 4rem 0;
+  text-align: center; color: var(--white);
+}
+.cta-section h2 {
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-weight: 800; margin-bottom: 0.6rem;
+}
+.cta-section p {
+  font-size: 0.95rem; opacity: 0.8;
+  max-width: 500px; margin: 0 auto 2rem;
+}
+
+/* ══════ CONTACT / FOOTER ══════ */
+.contact-bar {
+  background: var(--teal-dark);
+  padding: 2.5rem 0;
+  color: var(--white);
+}
+.contact-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  flex-wrap: wrap; gap: 2rem;
+}
+.contact-col h4 {
+  font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem;
+}
+.contact-col p, .contact-col a {
+  font-size: 0.85rem; opacity: 0.8; line-height: 1.7;
+}
+.contact-col a:hover { opacity: 1; text-decoration: underline; }
+
+.footer {
+  background: var(--teal-deeper, #0b423d);
+  padding: 1.5rem 0;
+  text-align: center;
+  font-size: 0.72rem; color: rgba(255,255,255,0.5);
+}
+
+/* ══════ SCROLL REVEAL ══════ */
+.rv { opacity: 0; transform: translateY(20px); transition: all 0.6s ease-out; }
+.rv.vis { opacity: 1; transform: translateY(0); }
+
+/* ══════ RESPONSIVE ══════ */
+@media (max-width: 768px) {
+  .topnav { gap: 1rem; }
+  .topnav a { font-size: 0.68rem; letter-spacing: 0.5px; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  .features-inner { grid-template-columns: repeat(2, 1fr); }
+  .mod-grid { grid-template-columns: 1fr; }
+  .benefits-grid { grid-template-columns: 1fr; }
+  .instructor-card { flex-direction: column; text-align: center; }
+  .instructor-card .tags { justify-content: center; }
+  .contact-inner { flex-direction: column; }
+  .week-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .topnav a:not(:last-child) { display: none; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+  .features-inner { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 1.8rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════ TOP BAR ══════ -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <a href="#" class="logo">
+      <div class="logo-squares"><span>A</span><span>H</span><span>E</span><span>P</span></div>
+      <div class="logo-text"><span>ALANYA</span><span>ÜNİVERSİTESİ</span></div>
+    </a>
+    <nav class="topnav">
+      <a href="#program">PROGRAM</a>
+      <a href="#mufredat">MÜFREDAT</a>
+      <a href="#ozellikler">ÖZELLİKLER</a>
+      <a href="#sertifika">SERTİFİKA</a>
+      <a href="#basvuru">BAŞVURU</a>
+    </nav>
+  </div>
+</div>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="#">Ana Sayfa</a><span class="sep">›</span>
+    <a href="#">Merkezler</a><span class="sep">›</span>
+    <a href="#">Sürekli Eğitim Merkezi (SEM)</a><span class="sep">›</span>
+    <strong>Yapay Zeka Üretkenlik Sertifika Programı</strong>
+  </div>
+</div>
+
+<!-- ══════ HERO ══════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">SÜREKLİ EĞİTİM MERKEZİ (SEM) — 2025-2026</div>
+    <h1>
+      <span class="gold">Yapay Zeka</span><br>
+      Üretkenlik Sertifika<br>Eğitim Programı
+    </h1>
+    <p class="subtitle">
+      Başlangıçtan uzmanlığa, uygulamalı ve canlı derslerle yapay zeka
+      yolculuğunuza başlayın.
+    </p>
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:1.5rem;">
+      <img src="data:image/jpeg;base64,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" alt="Dr. Sezai Tunca" style="width:56px;height:56px;border-radius:50%;border:3px solid rgba(255,255,255,0.3);object-fit:cover;box-shadow:0 4px 16px rgba(0,0,0,0.2);">
+      <div>
+        <div style="font-size:0.78rem;opacity:0.7;">Eğitim Sorumlusu</div>
+        <div style="font-size:0.95rem;font-weight:700;">Dr. Öğr. Üyesi Sezai TUNCA</div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#basvuru" class="btn-gold">Hemen Başvur</a>
+      <a href="#program" class="btn-outline">Programı İncele</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ STATS ══════ -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item"><div class="val">84</div><div class="lbl">Toplam Saat</div></div>
+    <div class="stat-item"><div class="val">14</div><div class="lbl">Hafta</div></div>
+    <div class="stat-item"><div class="val">3</div><div class="lbl">Seviye</div></div>
+    <div class="stat-item"><div class="val">6</div><div class="lbl">Saat / Hafta</div></div>
+  </div>
+</div>
+
+<!-- ══════ FEATURES ROW ══════ -->
+<div class="features-row" id="ozellikler">
+  <div class="features-inner">
+    <div class="feat-item">
+      <div class="feat-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <div class="label">%100 Online<br>Canlı Eğitim</div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="5"/><path d="M3 21v-2a7 7 0 0114 0v2"/><path d="M16 3.13a4 4 0 010 7.75"/><path d="M21 21v-2a4 4 0 00-3-3.85"/></svg>
+      </div>
+      <div class="label">3 Ayrı<br>Sertifika</div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <div class="label">Uygulamalı<br>Projeler</div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <div class="label">Mentorluk<br>Desteği</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ PROGRAM TIMELINE ══════ -->
+<section class="section program-overview" id="program">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="badge">14 Haftalık Program</div>
+      <h2>Eğitim Takvimi</h2>
+      <p>Haftada 2 gün (3+3 saat), toplam 14 hafta, 84 saat. Teorik + uygulamalı workshop formatı.</p>
+    </div>
+
+    <!-- Level 1 -->
+    <div class="lv1 rv">
+      <div class="timeline-header lv1">
+        <div class="num">1</div>
+        <div>
+          <h3>Başlangıç Seviye</h3>
+          <div class="range">Hafta 1–5 · Modül 1–6 · Toplam 37 Saat</div>
+        </div>
+      </div>
+      <div class="week-grid">
+        <div class="week-row"><div class="wk">Hafta 1</div><div><h4>Modül 1 — Yapay Zeka ve Üretken AI Temelleri</h4><p>AI nedir, Generative AI, AI türleri, AI vs ML vs Deep Learning, LLM, AI nasıl çalışır, kullanım alanları, iş hayatında AI</p><div class="week-tags"><span>8 Konu</span><span>Teorik + Demo</span><span>6 Saat</span></div></div></div>
+        <div class="week-row"><div class="wk">Hafta 2</div><div><h4>Modül 2 + 3 — Üretkenlik Kavramı & Prompt Engineering Giriş</h4><p>AI ile üretkenlik, zaman yönetimi, iş otomasyonu, verimlilik. Prompt nedir, doğru prompt yazma teknikleri</p><div class="week-tags"><span>2 Modül</span><span>Workshop</span><span>6 Saat</span></div></div></div>
+        <div class="week-row"><div class="wk">Hafta 3</div><div><h4>Modül 3 (devam) + 4 — Prompt Teknikleri & AI Araçları</h4><p>Zero-shot, Few-shot, Chain of Thought, Role Prompt, Sistem Promptları. ChatGPT, Claude, Gemini, Copilot, DeepSeek, Perplexity</p><div class="week-tags"><span>Hands-on</span><span>6 Araç</span><span>6 Saat</span></div></div></div>
+        <div class="week-row"><div class="wk">Hafta 4</div><div><h4>Modül 5 — AI ile Günlük İş Otomasyonu</h4><p>E-mail yazdırma, rapor yazdırma, toplantı özetleme, not alma, görev planlama — tamamı uygulamalı</p><div class="week-tags"><span>Workshop Ağırlıklı</span><span>Gerçek Senaryolar</span><span>6 Saat</span></div></div></div>
+        <div class="week-row"><div class="wk">Hafta 5</div><div><h4>Modül 6 — AI ile İçerik Üretimi + Seviye Değerlendirme</h4><p>Blog yazısı, sosyal medya içerikleri, reklam metni, satış metni — her katılımcı kendi içeriğini üretir</p><div class="week-tags"><span>Proje Bazlı</span><span>1. Sertifika</span><span>6+1 Saat</span></div></div></div>
+      </div>
+    </div>
+
+    <!-- Level 2 -->
+    <div class="lv2 rv">
+      <div class="timeline-header lv2">
+        <div class="num">2</div>
+        <div>
+          <h3>Orta Seviye</h3>
+          <div class="range">Hafta 6–10 · Modül 7–12 · Toplam 31 Saat</div>
+        </div>
+      </div>
+      <div class="week-grid">
+        <div class="week-row"><div class="wk">Hafta 6</div><div><h4>Modül 7 — AI Araçları Profesyonel Kullanım</h4><p>Metin: ChatGPT Advanced, Claude, Jasper, Copy.ai · Görsel: Midjourney, DALL-E, Leonardo AI · Video: Runway, Pika, Synthesia, HeyGen · Ses: ElevenLabs, PlayHT, Murf</p><div class="week-tags"><span>14 Araç</span><span>Yoğun Workshop</span><span>6 Saat</span></div></div></div>
+        <div class="week-row"><div class="wk">Hafta 7</div><div><h4>Modül 8 — AI ile İş Süreçleri Otomasyonu</h4><p>AI Workflow oluşturma, iş akışı tasarlama, Zapier + AI, Make + AI, AI Agent kavramı</p><div class="week-tags"><span>Zapier/Make Workshop</span><span>Otomasyon</span><span>6 Saat</span></div></div></div>
+        <div class="week-row"><div class="wk">Hafta 8</div><div><h4>Modül 9 — Yapay Zeka ile Veri Analizi</h4><p>AI ile Excel, Google Sheets, veri analizi, raporlama, AI Dashboard oluşturma</p><div class="week-tags"><span>Excel/Sheets Workshop</span><span>Dashboard</span><span>6 Saat</span></div></div></div>
+        <div class="week-row"><div class="wk">Hafta 9</div><div><h4>Modül 10 + 11 — Sunum/Doküman & Pazarlama Otomasyonu</h4><p>Sunum üretme, PDF, teklif hazırlama, proje dokümanı. Sosyal medya planlama, reklam üretimi, landing page, SEO</p><div class="week-tags"><span>2 Modül</span><span>Uygulamalı</span><span>6 Saat</span></div></div></div>
+        <div class="week-row"><div class="wk">Hafta 10</div><div><h4>Modül 12 — AI ile İş Geliştirme + Seviye Değerlendirme</h4><p>İş fikri üretme, pazar analizi, rakip analizi, ürün geliştirme — proje çalışması</p><div class="week-tags"><span>Strateji Workshop</span><span>2. Sertifika</span><span>6+1 Saat</span></div></div></div>
+      </div>
+    </div>
+
+    <!-- Level 3 -->
+    <div class="lv3 rv">
+      <div class="timeline-header lv3">
+        <div class="num">3</div>
+        <div>
+          <h3>İleri Seviye</h3>
+          <div class="range">Hafta 11–14 · Modül 13–18 · Toplam 26 Saat</div>
+        </div>
+      </div>
+      <div class="week-grid">
+        <div class="week-row"><div class="wk">Hafta 11</div><div><h4>Modül 13 — AI Agent Tasarımı</h4><p>AI Agent nedir, AI Agent workflow, AutoGPT, AI Assistant oluşturma</p><div class="week-tags"><span>İleri Düzey</span><span>Agent Workshop</span><span>6 Saat</span></div></div></div>
+        <div class="week-row"><div class="wk">Hafta 12</div><div><h4>Modül 14 + 15 — No-Code AI & Uygulama Geliştirme</h4><p>Chatbot oluşturma, AI otomasyon kurma, AI CRM. No-code uygulama, AI website, AI SaaS</p><div class="week-tags"><span>2 Modül</span><span>Build Workshop</span><span>6 Saat</span></div></div></div>
+        <div class="week-row"><div class="wk">Hafta 13</div><div><h4>Modül 16 + 17 — Kurumsal Otomasyon & AI ile İş Kurma</h4><p>Departman bazlı AI (Satış, Pazarlama, İK). AI freelancer, AI ajans kurma, AI ürün geliştirme, girişim modelleri</p><div class="week-tags"><span>2 Modül</span><span>Vaka Analizleri</span><span>6 Saat</span></div></div></div>
+        <div class="week-row"><div class="wk">Hafta 14</div><div><h4>Modül 18 — Kişisel Üretkenlik + Final Projesi + Sertifika</h4><p>AI ile zaman yönetimi, günlük planlama, karar verme. Bitirme projesi sunumu ve sertifika töreni</p><div class="week-tags"><span>Final Projesi</span><span>3. Sertifika</span><span>6+2 Saat</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ MODULES DETAIL ══════ -->
+<section class="section modules-section" id="mufredat">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="badge">Müfredat</div>
+      <h2>18 Modül — Tam Profesyonel Müfredat</h2>
+      <p>Temellerden ileri düzeye yapılandırılmış öğrenme yolculuğu.</p>
+    </div>
+
+    <!-- Lv1 -->
+    <div class="mod-level rv">
+      <div class="mod-level-head"><div class="dot" style="background:var(--teal)"></div><h3 style="color:var(--teal)">Başlangıç Seviye — Modül 1–6</h3></div>
+      <div class="mod-grid">
+        <div class="mod-card c-teal"><div class="mod-head"><div class="mod-icon">🤖</div><div><div class="mod-num">Modül 01</div><div class="mod-title">Yapay Zeka ve Üretken AI Temelleri</div></div></div><div class="mod-tags"><span>Yapay Zeka Nedir</span><span>Generative AI</span><span>AI Türleri</span><span>AI vs ML vs DL</span><span>LLM Nedir</span><span>AI Nasıl Çalışır</span><span>Kullanım Alanları</span><span>İş Hayatında AI</span></div></div>
+        <div class="mod-card c-teal"><div class="mod-head"><div class="mod-icon">⚡</div><div><div class="mod-num">Modül 02</div><div class="mod-title">Yapay Zeka Üretkenlik Kavramı</div></div></div><div class="mod-tags"><span>AI ile Üretkenlik</span><span>Zaman Yönetimi</span><span>İş Otomasyonu</span><span>Verimlilik Artırma</span><span>Ekip Verimliliği</span></div></div>
+        <div class="mod-card c-teal"><div class="mod-head"><div class="mod-icon">✍️</div><div><div class="mod-num">Modül 03</div><div class="mod-title">Prompt Engineering Temelleri</div></div></div><div class="mod-tags"><span>Prompt Nedir</span><span>Doğru Prompt Yazma</span><span>Zero-shot</span><span>Few-shot</span><span>Chain of Thought</span><span>Role Prompt</span><span>Sistem Promptları</span></div></div>
+        <div class="mod-card c-teal"><div class="mod-head"><div class="mod-icon">🛠️</div><div><div class="mod-num">Modül 04</div><div class="mod-title">ChatGPT ve AI Araçlarına Giriş</div></div></div><div class="mod-tags"><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>Copilot</span><span>DeepSeek</span><span>Perplexity</span></div></div>
+        <div class="mod-card c-teal"><div class="mod-head"><div class="mod-icon">📋</div><div><div class="mod-num">Modül 05</div><div class="mod-title">AI ile Günlük İş Otomasyonu</div></div></div><div class="mod-tags"><span>E-mail Yazdırma</span><span>Rapor Yazdırma</span><span>Toplantı Özetleme</span><span>Not Alma</span><span>Görev Planlama</span></div></div>
+        <div class="mod-card c-teal"><div class="mod-head"><div class="mod-icon">📝</div><div><div class="mod-num">Modül 06</div><div class="mod-title">AI ile İçerik Üretimi</div></div></div><div class="mod-tags"><span>Blog Yazısı</span><span>Sosyal Medya</span><span>Reklam Metni</span><span>Satış Metni</span></div></div>
+      </div>
+    </div>
+
+    <!-- Lv2 -->
+    <div class="mod-level rv">
+      <div class="mod-level-head"><div class="dot" style="background:var(--gold)"></div><h3 style="color:var(--gold-hover)">Orta Seviye — Modül 7–12</h3></div>
+      <div class="mod-grid">
+        <div class="mod-card c-gold"><div class="mod-head"><div class="mod-icon">🎨</div><div><div class="mod-num">Modül 07</div><div class="mod-title">AI Araçları — Profesyonel Kullanım</div></div></div><div class="mod-tags"><span>ChatGPT Advanced</span><span>Claude</span><span>Jasper</span><span>Copy.ai</span><span>Midjourney</span><span>DALL-E</span><span>Leonardo AI</span><span>Ideogram</span><span>Runway ML</span><span>Pika</span><span>Synthesia</span><span>HeyGen</span><span>ElevenLabs</span><span>PlayHT</span><span>Murf AI</span></div></div>
+        <div class="mod-card c-gold"><div class="mod-head"><div class="mod-icon">⚙️</div><div><div class="mod-num">Modül 08</div><div class="mod-title">AI ile İş Süreçleri Otomasyonu</div></div></div><div class="mod-tags"><span>AI Workflow</span><span>İş Akışı Tasarlama</span><span>Zapier + AI</span><span>Make + AI</span><span>AI Agent Kavramı</span></div></div>
+        <div class="mod-card c-gold"><div class="mod-head"><div class="mod-icon">📊</div><div><div class="mod-num">Modül 09</div><div class="mod-title">Yapay Zeka ile Veri Analizi</div></div></div><div class="mod-tags"><span>AI ile Excel</span><span>Google Sheets</span><span>Veri Analizi</span><span>Raporlama</span><span>AI Dashboard</span></div></div>
+        <div class="mod-card c-gold"><div class="mod-head"><div class="mod-icon">🖥️</div><div><div class="mod-num">Modül 10</div><div class="mod-title">AI ile Sunum ve Doküman Otomasyonu</div></div></div><div class="mod-tags"><span>Sunum Üretme</span><span>PDF Oluşturma</span><span>Teklif Hazırlama</span><span>Proje Dokümanı</span></div></div>
+        <div class="mod-card c-gold"><div class="mod-head"><div class="mod-icon">📣</div><div><div class="mod-num">Modül 11</div><div class="mod-title">AI ile Pazarlama Otomasyonu</div></div></div><div class="mod-tags"><span>Sosyal Medya Planlama</span><span>Reklam Üretimi</span><span>Landing Page</span><span>SEO İçerik</span></div></div>
+        <div class="mod-card c-gold"><div class="mod-head"><div class="mod-icon">🚀</div><div><div class="mod-num">Modül 12</div><div class="mod-title">AI ile İş Geliştirme</div></div></div><div class="mod-tags"><span>İş Fikri Üretme</span><span>Pazar Analizi</span><span>Rakip Analizi</span><span>Ürün Geliştirme</span></div></div>
+      </div>
+    </div>
+
+    <!-- Lv3 -->
+    <div class="mod-level rv">
+      <div class="mod-level-head"><div class="dot" style="background:#e05555"></div><h3 style="color:#e05555">İleri Seviye — Modül 13–18</h3></div>
+      <div class="mod-grid">
+        <div class="mod-card c-rose"><div class="mod-head"><div class="mod-icon">🧠</div><div><div class="mod-num">Modül 13</div><div class="mod-title">AI Agent Tasarımı</div></div></div><div class="mod-tags"><span>AI Agent Nedir</span><span>Agent Workflow</span><span>AutoGPT</span><span>AI Assistant Oluşturma</span></div></div>
+        <div class="mod-card c-rose"><div class="mod-head"><div class="mod-icon">🔧</div><div><div class="mod-num">Modül 14</div><div class="mod-title">No-Code AI Sistemleri</div></div></div><div class="mod-tags"><span>Chatbot Oluşturma</span><span>AI Otomasyon Kurma</span><span>AI Destekli CRM</span></div></div>
+        <div class="mod-card c-rose"><div class="mod-head"><div class="mod-icon">💻</div><div><div class="mod-num">Modül 15</div><div class="mod-title">Kod Yazmadan Uygulama Geliştirme</div></div></div><div class="mod-tags"><span>No-Code Uygulama</span><span>AI Website</span><span>AI SaaS</span></div></div>
+        <div class="mod-card c-rose"><div class="mod-head"><div class="mod-icon">🏢</div><div><div class="mod-num">Modül 16</div><div class="mod-title">AI ile Kurumsal Otomasyon</div></div></div><div class="mod-tags"><span>Departman Bazlı AI</span><span>Satış AI</span><span>Pazarlama AI</span><span>İnsan Kaynakları AI</span></div></div>
+        <div class="mod-card c-rose"><div class="mod-head"><div class="mod-icon">💼</div><div><div class="mod-num">Modül 17</div><div class="mod-title">Yapay Zeka ile İş Kurma</div></div></div><div class="mod-tags"><span>AI ile Freelancer</span><span>AI Ajans Kurma</span><span>AI Ürün Geliştirme</span><span>AI Girişim Modelleri</span></div></div>
+        <div class="mod-card c-rose"><div class="mod-head"><div class="mod-icon">⏰</div><div><div class="mod-num">Modül 18</div><div class="mod-title">AI ile Kişisel Üretkenlik</div></div></div><div class="mod-tags"><span>Zaman Yönetimi</span><span>Günlük Planlama</span><span>Karar Verme</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ TOOLS ══════ -->
+<section class="section tools-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="badge">Kullanılan Araçlar</div>
+      <h2>Eğitimde Kullanılan 20+ AI Aracı</h2>
+    </div>
+    <div class="tools-grid rv">
+      <div class="tool-pill"><span class="d" style="background:#10a37f"></span>ChatGPT</div>
+      <div class="tool-pill"><span class="d" style="background:#d97706"></span>Claude</div>
+      <div class="tool-pill"><span class="d" style="background:#4285f4"></span>Gemini</div>
+      <div class="tool-pill"><span class="d" style="background:#0078d4"></span>Copilot</div>
+      <div class="tool-pill"><span class="d" style="background:#536dfe"></span>DeepSeek</div>
+      <div class="tool-pill"><span class="d" style="background:#1da1f2"></span>Perplexity</div>
+      <div class="tool-pill"><span class="d" style="background:#333"></span>Midjourney</div>
+      <div class="tool-pill"><span class="d" style="background:#ff6b6b"></span>DALL-E</div>
+      <div class="tool-pill"><span class="d" style="background:#7c3aed"></span>Leonardo AI</div>
+      <div class="tool-pill"><span class="d" style="background:#e74c3c"></span>Ideogram</div>
+      <div class="tool-pill"><span class="d" style="background:#00d4ff"></span>Runway ML</div>
+      <div class="tool-pill"><span class="d" style="background:#ff4081"></span>Pika</div>
+      <div class="tool-pill"><span class="d" style="background:#2563eb"></span>Synthesia</div>
+      <div class="tool-pill"><span class="d" style="background:#f59e0b"></span>HeyGen</div>
+      <div class="tool-pill"><span class="d" style="background:#8b5cf6"></span>ElevenLabs</div>
+      <div class="tool-pill"><span class="d" style="background:#ef4444"></span>Jasper AI</div>
+      <div class="tool-pill"><span class="d" style="background:#06b6d4"></span>Copy.ai</div>
+      <div class="tool-pill"><span class="d" style="background:#ff6348"></span>Zapier</div>
+      <div class="tool-pill"><span class="d" style="background:#9b59b6"></span>Make</div>
+      <div class="tool-pill"><span class="d" style="background:#2ecc71"></span>PlayHT</div>
+      <div class="tool-pill"><span class="d" style="background:#e67e22"></span>Murf AI</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ BENEFITS ══════ -->
+<section class="section benefits-section" id="sertifika">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="badge">Neden Bu Program?</div>
+      <h2>Eğitimden Sonra Neler Değişir?</h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card rv"><div class="ic">🚀</div><h4>%70 Daha Hızlı İş Çıktısı</h4><p>AI araçlarını doğru kullanarak günlük iş süreçlerinizi dramatik şekilde hızlandırın.</p></div>
+      <div class="benefit-card rv"><div class="ic">🎯</div><h4>Prompt Mühendisliği</h4><p>AI'dan maksimum verim almak için profesyonel prompt yazma tekniklerini öğrenin.</p></div>
+      <div class="benefit-card rv"><div class="ic">⚙️</div><h4>Otomasyon Uzmanı Olun</h4><p>Zapier, Make ve AI Agent'lar ile iş süreçlerinizi tamamen otomatikleştirin.</p></div>
+      <div class="benefit-card rv"><div class="ic">📊</div><h4>Veri Odaklı Kararlar</h4><p>AI ile veri analizi, raporlama ve dashboard oluşturma becerisi kazanın.</p></div>
+      <div class="benefit-card rv"><div class="ic">🎨</div><h4>İçerik Üretim Gücü</h4><p>Metin, görsel, video ve ses — AI ile her türde profesyonel içerik üretin.</p></div>
+      <div class="benefit-card rv"><div class="ic">💼</div><h4>AI ile İş Kurma</h4><p>AI ajans, freelance iş ve SaaS ürünleri geliştirme modellerini öğrenin.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ INSTRUCTOR ══════ -->
+<section class="section instructor-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="badge">Eğitmen</div>
+      <h2>Program Sorumlusu</h2>
+    </div>
+    <div class="instructor-card rv">
+      <div class="avatar"><img src="data:image/jpeg;base64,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" alt="Dr. Sezai Tunca" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+      <div>
+        <h3>Dr. Öğr. Üyesi Sezai Tunca</h3>
+        <div class="role">Alanya Üniversitesi</div>
+        <p>Yapay zeka, doğal dil işleme (NLP), metin madenciliği ve veri bilimi alanlarında uluslararası düzeyde araştırmalar yürüten akademisyen. İş dünyasında AI entegrasyonu ve üretkenlik konularında kapsamlı deneyime sahip.</p>
+        <div class="tags"><span>Yapay Zeka</span><span>NLP</span><span>Veri Bilimi</span><span>Metin Madenciliği</span><span>Machine Learning</span><span>Üretkenlik</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ CTA ══════ -->
+<section class="cta-section" id="basvuru">
+  <div class="section-inner">
+    <h2>Yapay Zeka ile Geleceğe Hazır Olun</h2>
+    <p>14 hafta, 18 modül, 84 saat — kapsamlı sertifika programına şimdi katılın.</p>
+    <a href="mailto:egitimsem@alanyauniversity.edu.tr" class="btn-gold" style="font-size:1rem;padding:14px 36px;">
+      Hemen Başvur
+    </a>
+  </div>
+</section>
+
+<!-- ══════ CONTACT ══════ -->
+<div class="contact-bar">
+  <div class="contact-inner">
+    <div class="contact-col">
+      <h4>İletişim Bilgileri</h4>
+      <p>
+        <a href="mailto:egitimsem@alanyauniversity.edu.tr">egitimsem@alanyauniversity.edu.tr</a><br>
+        +90 242 606 21 22
+      </p>
+    </div>
+    <div class="contact-col">
+      <h4>Adres</h4>
+      <p>
+        Güllerpınarı Mah., Saraçoğlu<br>
+        Sokak No: 11 07400<br>
+        Alanya/Antalya/TÜRKİYE
+      </p>
+    </div>
+    <div class="contact-col">
+      <h4>Eğitim Sorumlusu</h4>
+      <p>
+        Dr. Öğr. Üyesi Sezai TUNCA<br>
+        <a href="mailto:sezai.tunca@alanya.edu.tr">sezai.tunca@alanya.edu.tr</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ FOOTER ══════ -->
+<footer class="footer">
+  &copy; 2025 Alanya Üniversitesi — Sürekli Eğitim Merkezi (SEM)
+</footer>
+
+<!-- ══════ SCRIPTS ══════ -->
+<script>
+const obs = new IntersectionObserver(e => {
+  e.forEach(e => { if(e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+
+// Sticky nav effect
+window.addEventListener('scroll', () => {
+  const t = document.querySelector('.topbar');
+  if (window.pageYOffset > 50) {
+    t.style.boxShadow = '0 2px 12px rgba(0,0,0,0.08)';
+  } else {
+    t.style.boxShadow = '0 1px 4px rgba(0,0,0,0.04)';
+  }
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+
+</body>
+</html>
